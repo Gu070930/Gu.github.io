@@ -1,0 +1,362 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>欢迎来到我的粉色魔法小屋 ✨</title>
+    <style>
+        /* 全局样式 - 三丽鸥粉色系 */
+        :root {
+            --pink-primary: #ffb7dd;
+            --pink-light: #fff0f5;
+            --pink-dark: #ff69b4;
+            --accent-yellow: #fff3b0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--pink-light) 0%, #ffe4e1 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #555;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 背景飘落爱心动画 */
+        .heart-particle {
+            position: fixed;
+            color: rgba(255, 105, 180, 0.6);
+            font-size: 20px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* 主容器布局 */
+        .container {
+            display: flex;
+            flex-direction: row;
+            background: rgba(255, 255, 255, 0.85);
+            border: 4px solid var(--pink-primary);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            max-width: 900px;
+            width: 90%;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            position: relative;
+            align-items: center;
+            gap: 40px;
+        }
+
+        /* 左侧：动态卡通小女孩 (纯CSS绘制) */
+        .avatar-container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-width: 250px;
+        }
+
+        .girl {
+            position: relative;
+            width: 160px;
+            height: 240px;
+            animation: float 4s ease-in-out infinite;
+            cursor: pointer;
+        }
+
+        /* 呼吸悬浮动画 */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* 双马尾 */
+        .hair-ponytail-l, .hair-ponytail-r {
+            position: absolute;
+            width: 50px;
+            height: 90px;
+            background: #e9967a;
+            border-radius: 50%;
+            top: 20px;
+            animation: swing 2s ease-in-out infinite alternate;
+        }
+        .hair-ponytail-l { left: -25px; transform-origin: top right; }
+        .hair-ponytail-r { right: -25px; transform-origin: top left; }
+        @keyframes swing {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        /* 蝴蝶结 (三丽鸥美乐蒂风格) */
+        .bow {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: var(--pink-dark);
+            border-radius: 50%;
+            top: 15px;
+            z-index: 3;
+        }
+        .bow-l { left: 0px; }
+        .bow-r { right: 0px; }
+
+        /* 头部与脸部 */
+        .head {
+            position: absolute;
+            width: 110px;
+            height: 100px;
+            background: #ffe4c4;
+            border-radius: 50%;
+            left: 25px;
+            top: 15px;
+            z-index: 2;
+        }
+        .hair-front {
+            position: absolute;
+            width: 112px;
+            height: 40px;
+            background: #e9967a;
+            border-radius: 50% 50% 0 0;
+            top: 0;
+        }
+        .eye {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #333;
+            border-radius: 50%;
+            top: 50px;
+            animation: blink 4s infinite;
+        }
+        .eye-l { left: 25px; }
+        .eye-r { right: 25px; }
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        .blush {
+            position: absolute;
+            width: 18px;
+            height: 10px;
+            background: rgba(255, 105, 180, 0.5);
+            border-radius: 50%;
+            top: 62px;
+        }
+        .blush-l { left: 15px; }
+        .blush-r { right: 15px; }
+
+        /* 粉色裙子 */
+        .dress {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 90px solid var(--pink-primary);
+            left: 30px;
+            top: 110px;
+            z-index: 1;
+            border-radius: 0 0 20px 20px;
+        }
+        .dress::after { /* 裙摆蕾丝边 */
+            content: '✿ ✿ ✿';
+            color: white;
+            font-size: 10px;
+            position: absolute;
+            bottom: -90px;
+            left: -32px;
+            width: 80px;
+        }
+
+        /* 右侧：个人信息介绍 */
+        .info-card {
+            flex: 2;
+        }
+
+        .header-title {
+            text-align: center;
+            font-size: 28px;
+            color: var(--pink-dark);
+            margin-bottom: 25px;
+            text-shadow: 2px 2px white;
+        }
+
+        /* 甜美三丽鸥风标签小卡片 */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px dashed var(--pink-primary);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .info-item:hover {
+            transform: scale(1.05) rotate(1deg);
+            background: #fff5f8;
+            box-shadow: 0 5px 15px rgba(255, 182, 193, 0.3);
+        }
+
+        .label {
+            font-weight: bold;
+            color: var(--pink-dark);
+            font-size: 14px;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .value {
+            font-size: 16px;
+            color: #666;
+        }
+
+        /* 底部互动按钮 */
+        .interactive-btn {
+            grid-column: span 2;
+            background: linear-gradient(to right, var(--pink-primary), var(--pink-dark));
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3);
+            transition: transform 0.2s;
+            text-align: center;
+            margin-top: 10px;
+        }
+        .interactive-btn:hover {
+            transform: translateY(-3px);
+        }
+        .interactive-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .interactive-btn {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 核心展示容器 -->
+    <div class="container">
+        
+        <!-- 左侧：动态粉裙双马尾卡通女孩 -->
+        <div class="avatar-container">
+            <div class="girl" onclick="playGiggle()">
+                <div class="hair-ponytail-l"></div>
+                <div class="hair-ponytail-r"></div>
+                <div class="bow bow-l"></div>
+                <div class="bow bow-r"></div>
+                <div class="head">
+                    <div class="hair-front"></div>
+                    <div class="eye eye-l"></div>
+                    <div class="eye eye-r"></div>
+                    <div class="blush blush-l"></div>
+                    <div class="blush blush-r"></div>
+                </div>
+                <div class="dress"></div>
+            </div>
+        </div>
+
+        <!-- 右侧：个人基本信息卡片 -->
+        <div class="info-card">
+            <h1 class="header-title">🎀 My Kuromi & Melody Space 🎀</h1>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">🌸 姓名 Name</span>
+                    <span class="value">杨静茹</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">🎀 性别 Gender</span>
+                    <span class="value">女 ✨</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">🏫 学院 College</span>
+                    <span class="value">船舶与海洋工程学院</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">📚 班级 Class</span>
+                    <span class="value">轮机2501班</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">📍 籍贯 Hometown</span>
+                    <span class="value">湖北钟祥🗺️</span>
+                </div>
+                <div class="info-item">
+                    <span class="label">🧁 性格 Character</span>
+                    <span class="value">活泼开朗 / 热心助人/ 乐观</span>
+                </div>
+                <div class="info-item" style="grid-column: span 2;">
+                    <span class="label">🎈 爱好 Hobbies</span>
+                    <span class="value">网球、户外运动、旅游、音乐 🎨</span>
+                </div>
+                <!-- 互动元素按钮 -->
+                <button class="interactive-btn" onclick="sendMagic()">✨ 点击向我发射魔法爱心 ✨</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 交互脚本 -->
+    <script>
+        // 自动生成持续飘落的粉色爱心背景
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = ['❤️','💖','🌸','🎀','🍬'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // 按钮点击交互效果
+        function sendMagic() {
+            alert("感谢你来看我的个人介绍，祝你今天开开心心！");
+            for(let i=0; i<15; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        // 点击小女孩的彩蛋（已修改）
+        function playGiggle() {
+            alert("祝你每天幸福开心～");
+        }
+    </script>
+</body>
+</html>
+
